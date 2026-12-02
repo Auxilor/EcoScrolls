@@ -25,7 +25,6 @@ import com.willfp.ecoscrolls.scrolls.usedScrollLimit
 import com.willfp.ecoscrolls.target.ScrollFinder
 import com.willfp.ecoscrolls.target.Targets
 import com.willfp.ecoscrolls.util.AntiPlaceListener
-import com.willfp.ecoscrolls.util.DiscoverRecipeListener
 import com.willfp.ecoscrolls.util.DragAndDropListener
 import com.willfp.ecoscrolls.util.ScrollLimitArgParser
 import org.bukkit.event.Listener
@@ -152,7 +151,6 @@ class EcoScrollsPlugin : EcoPlugin() {
 
     override fun loadListeners(): List<Listener> {
         return listOf(
-            DiscoverRecipeListener,
             AntiPlaceListener
         )
     }
