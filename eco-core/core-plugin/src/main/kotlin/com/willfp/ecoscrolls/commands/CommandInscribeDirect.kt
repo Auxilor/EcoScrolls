@@ -36,7 +36,7 @@ internal fun CommandBuilder<CommandSender>.inscribeDirectCommand() = subcommand(
             fail("denied-max-level")
         }
 
-        target.runOwned { inscribe(target, scroll, level) }
+        target.runOwned(plugin) { inscribe(target, scroll, level) }
     }
 
     completes {

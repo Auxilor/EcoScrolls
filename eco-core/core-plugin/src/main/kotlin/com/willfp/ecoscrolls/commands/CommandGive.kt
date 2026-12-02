@@ -29,7 +29,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
         val scroll = Scrolls[scrollId] ?: fail("invalid-scroll")
         val itemStack = scroll.item.apply { this.amount = amount }
 
-        receiver.runOwned {
+        receiver.runOwned(plugin) {
             DropQueue(receiver)
                 .addItem(itemStack)
                 .giveDirectly()

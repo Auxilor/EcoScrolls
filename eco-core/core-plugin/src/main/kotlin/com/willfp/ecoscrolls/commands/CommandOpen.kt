@@ -15,7 +15,7 @@ internal fun CommandBuilder<CommandSender>.openCommand() = subcommand(
     executes {
         val target = Bukkit.getPlayer(argument(0, "needs-player")) ?: fail("invalid-player")
 
-        target.runOwned {
+        target.runOwned(plugin) {
             inscriptionTable.open(target)
 
             sender.sendMessage(
