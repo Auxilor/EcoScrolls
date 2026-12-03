@@ -1,0 +1,65 @@
+# Brazilian Portuguese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#1e3c72&lEcoScrolls&r &8» &r"
+  no-permission: "&cVocê não tem permissão para fazer isso!"
+  not-player: "&cEste comando só pode ser usado por um jogador"
+  invalid-command: "&cSubcomando desconhecido!"
+  reloaded: "Recarregado em %time%ms! %count% pergaminhos carregados."
+
+  all: "Todos"
+  needs-player: "&cVocê precisa informar um jogador!"
+  needs-scroll: "&cVocê precisa informar um pergaminho!"
+  invalid-player: "&cVocê precisa informar um jogador!"
+  invalid-scroll: "&cVocê precisa informar um pergaminho!"
+  invalid-amount: "&cVocê precisa informar uma quantidade positiva!"
+  needs-item: "&cO jogador precisa estar segurando um item!"
+  give-success: "%scroll%&r entregue a %player%&r!"
+  open-success: "Mesa de inscrição aberta para %player%&r!"
+  inscribed-item: "%scroll%&r inscrito no item de %player%&r!"
+
+  denied-type-limit: "&cInscrição negada! O limite do tipo foi atingido."
+  denied-max-level: "&cInscrição negada! O nível máximo foi atingido."
+  denied-global-limit: "&cInscrição negada! O limite global foi atingido."
+  denied-cannot-afford: "&cInscrição negada! Você não pode pagar para inscrever este pergaminho."
+  denied-conditions: "&cInscrição negada! Os requisitos para inscrever este pergaminho não foram cumpridos."
+  denied-other: "&cInscrição negada! Este pergaminho não pode ser inscrito neste item."
+
+configs:
+  config:
+    gui:
+      title: "Mesa de Inscrição"
+      close:
+        name: "&cFechar"
+      allow:
+        name: "&aInscrever item"
+        lore:
+          - "&7Inscreva %scroll% &7no"
+          - "&7item à esquerda, dando a ele"
+          - "&7uma nova habilidade ou efeito."
+          - ""
+          - "&7Preço:"
+          - "%price%"
+          - ""
+          - "&eClique para inscrever!"
+      deny:
+        name: "&cNão é possível inscrever"
+        lore:
+          - "&7Você não pode inscrever este item com isso!"
+      empty:
+        name: "&aInscrever item"
+        lore:
+          - "&7Coloque um item à esquerda e"
+          - "&7um pergaminho à direita para inscrevê-lo."
