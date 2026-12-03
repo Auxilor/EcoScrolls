@@ -17,6 +17,7 @@ import wiki.ecohub.modules.menus.captiveSlot
 import wiki.ecohub.modules.menus.component.GUIComponent
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -72,7 +73,7 @@ internal fun updateInscribeMenu() {
         violationContext.with("Close Effects")
     )
 
-    val newInscriptionTable = menu(plugin.configYml.getInt("gui.rows")) {
+    val newInscriptionTable = menu(plugin.configYml.getGUIRows("gui")) {
         allowChangingHeldItem()
 
         setTitle(plugin.configYml.getFormattedString("gui.title"))
