@@ -4,7 +4,7 @@ import com.willfp.ecoscrolls.scrolls.Scrolls
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
-import wiki.ecohub.game.drop.DropQueue
+import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.ui.text.StringUtils
 
@@ -30,10 +30,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
         val itemStack = scroll.item.apply { this.amount = amount }
 
         receiver.runOwned(plugin) {
-            DropQueue(receiver)
-                .addItem(itemStack)
-                .giveDirectly()
-                .push()
+            receiver.giveOrDrop(itemStack)
 
             sender.sendMessage(
                 plugin.langYml.getMessage("give-success", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
