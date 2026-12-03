@@ -1,5 +1,7 @@
 package com.willfp.ecoscrolls
 
+import com.willfp.ecoscrolls.scrolls.scroll
+import wiki.ecohub.game.block.guard.preventPlacing
 import com.willfp.ecoscrolls.commands.ecoScrollsCommand
 import com.willfp.ecoscrolls.commands.inscribeCommand
 import com.willfp.ecoscrolls.config.TargetsYml
@@ -24,7 +26,6 @@ import com.willfp.ecoscrolls.scrolls.UNLIMITED
 import com.willfp.ecoscrolls.scrolls.usedScrollLimit
 import com.willfp.ecoscrolls.target.ScrollFinder
 import com.willfp.ecoscrolls.target.Targets
-import com.willfp.ecoscrolls.util.AntiPlaceListener
 import com.willfp.ecoscrolls.util.DragAndDropListener
 import com.willfp.ecoscrolls.util.ScrollLimitArgParser
 import org.bukkit.event.Listener
@@ -79,6 +80,8 @@ class EcoScrollsPlugin : EcoPlugin() {
         registerHolderProvider(ScrollFinder.toHolderProvider())
 
         DragAndDropHandlers.register(DragAndDropListener)
+
+        preventPlacing { it.scroll != null }
 
         registerHolderPlaceholderProvider<ScrollLevel> { it, _ ->
             listOf(
@@ -146,12 +149,6 @@ class EcoScrollsPlugin : EcoPlugin() {
         return listOf(
             ecoScrollsCommand(),
             inscribeCommand()
-        )
-    }
-
-    override fun loadListeners(): List<Listener> {
-        return listOf(
-            AntiPlaceListener
         )
     }
 
