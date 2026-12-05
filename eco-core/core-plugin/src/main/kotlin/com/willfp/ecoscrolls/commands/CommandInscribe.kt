@@ -1,14 +1,14 @@
 package com.willfp.ecoscrolls.commands
 
-import com.willfp.ecoscrolls.EcoScrollsPlugin
-import com.willfp.ecoscrolls.gui.inscriptionTable
+import com.willfp.ecoscrolls.inscription.ui.InscriptionTable
 import wiki.ecohub.core.command.playerCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-internal fun EcoScrollsPlugin.inscribeCommand() = playerCommand(
+internal fun EcoPlugin.inscribeCommand(table: InscriptionTable) = playerCommand(
     name = "inscribe",
     permission = "ecoscrolls.command.inscribe"
 ) {
     executes {
-        inscriptionTable.open(sender)
+        table.open(sender)
     }
 }

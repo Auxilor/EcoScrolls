@@ -1,11 +1,10 @@
 package com.willfp.ecoscrolls.commands
 
-import com.willfp.ecoscrolls.EcoScrollsPlugin
-import com.willfp.ecoscrolls.scrolls.Scrolls
 import wiki.ecohub.core.command.command
 import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-internal fun EcoScrollsPlugin.ecoScrollsCommand() = command(
+internal fun EcoPlugin.ecoScrollsCommand(services: CommandServices) = command(
     name = "ecoscrolls",
     permission = "ecoscrolls.command.ecoscrolls"
 ) {
@@ -13,9 +12,9 @@ internal fun EcoScrollsPlugin.ecoScrollsCommand() = command(
 
     reloadSubcommand(
         "ecoscrolls.command.reload",
-        "count" to { Scrolls.values().size }
+        "count" to { services.scrolls.all().size }
     )
-    giveCommand()
-    inscribeDirectCommand()
-    openCommand()
+    giveCommand(services)
+    inscribeDirectCommand(services)
+    openCommand(services)
 }

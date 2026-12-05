@@ -1,9 +1,6 @@
 package com.willfp.ecoscrolls.commands
 
-import com.willfp.ecoscrolls.scrolls.Scroll
-import com.willfp.ecoscrolls.scrolls.Scrolls
-import com.willfp.ecoscrolls.scrolls.getScrollLevel
-import com.willfp.ecoscrolls.scrolls.scrolls
+import com.willfp.ecoscrolls.scrolls.service.Scroll
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
@@ -20,7 +17,7 @@ private const val DEFAULT_MAX_LEVEL = 5
  * A player inscribes their own held item; the console names the player first. Checks after the
  * region switch reply directly, as they may run off the command's thread.
  */
-internal fun CommandBuilder<CommandSender>.inscribeDirectCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.inscribeDirectCommand(services: CommandServices) = subcommand(
     name = "inscribe",
     permission = "ecoscrolls.command.inscribedirect"
 ) {
@@ -29,28 +26,33 @@ internal fun CommandBuilder<CommandSender>.inscribeDirectCommand() = subcommand(
         val target = self ?: argument(0, "invalid-player", "invalid-player") { Bukkit.getPlayer(it) }
         val offset = if (self == null) 1 else 0
 
-        val scroll = args.getOrNull(offset)?.let { Scrolls[it.lowercase()] } ?: fail("invalid-scroll")
+        val scroll = args.getOrNull(offset)?.let { services.scrolls.find(it.lowercase()) } ?: fail("invalid-scroll")
         val level = args.getOrNull(offset + 1)?.toIntOrNull() ?: 1
 
         if (level > scroll.maxLevel) {
             fail("denied-max-level")
         }
 
-        target.runOwned(plugin) { inscribe(target, scroll, level) }
+        target.runOwned(plugin) { inscribe(services, target, scroll, level) }
     }
 
     completes {
         val rest = if (sender is Player) args else args.drop(1)
 
         when (rest.size) {
-            1 -> Scrolls.values().map { it.id }
-            2 -> (0..(Scrolls[rest[0].lowercase()]?.maxLevel ?: DEFAULT_MAX_LEVEL)).map { it.toString() }
+            1 -> services.scrolls.all().map { it.id }
+            2 -> (0..(services.scrolls.find(rest[0].lowercase())?.maxLevel ?: DEFAULT_MAX_LEVEL)).map { it.toString() }
             else -> emptyList()
         }
     }
 }
 
-private fun CommandContext<CommandSender>.inscribe(target: Player, scroll: Scroll, level: Int) {
+private fun CommandContext<CommandSender>.inscribe(
+    services: CommandServices,
+    target: Player,
+    scroll: Scroll,
+    level: Int
+) {
     val item = target.inventory.itemInMainHand
 
     if (item.type.isAir) {
@@ -58,23 +60,13 @@ private fun CommandContext<CommandSender>.inscribe(target: Player, scroll: Scrol
         return
     }
 
-    val currentLevel = item.getScrollLevel(scroll)?.level ?: 0
-    val others = item.scrolls.filter { it.scroll != scroll }.toSet()
+    val currentLevel = services.inscribed.levelOf(item, scroll)
 
-    val inscribed = when {
-        level <= 0 -> {
-            item.scrolls = others
-            true
-        }
-
-        level < currentLevel -> {
-            item.scrolls = others + scroll.getLevel(level)
-            true
-        }
-
-        else -> {
-            inscribeLevels(item, scroll, level - currentLevel)
-        }
+    val inscribed = if (level < currentLevel || level <= 0) {
+        services.inscribed.setLevel(item, scroll, level)
+        true
+    } else {
+        inscribeLevels(services, item, scroll, level - currentLevel)
     }
 
     if (inscribed) {
@@ -86,16 +78,21 @@ private fun CommandContext<CommandSender>.inscribe(target: Player, scroll: Scrol
     }
 }
 
-private fun CommandContext<CommandSender>.inscribeLevels(item: ItemStack, scroll: Scroll, times: Int): Boolean {
+private fun CommandContext<CommandSender>.inscribeLevels(
+    services: CommandServices,
+    item: ItemStack,
+    scroll: Scroll,
+    times: Int
+): Boolean {
     repeat(times) {
-        val denialReason = scroll.getDenialReason(item)
+        val denialReason = services.rules.denialReason(item, scroll)
 
         if (denialReason != null) {
             reply(denialReason.messageKey ?: "denied-other")
             return false
         }
 
-        scroll.inscribe(item)
+        services.inscription.inscribe(item, scroll)
     }
 
     return true

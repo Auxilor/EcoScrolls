@@ -1,6 +1,5 @@
 package com.willfp.ecoscrolls.commands
 
-import com.willfp.ecoscrolls.scrolls.Scrolls
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.itemAmountCompletions
@@ -10,21 +9,21 @@ import wiki.ecohub.ui.text.StringUtils
 
 private const val AMOUNT_ARGS = 3
 
-internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.giveCommand(services: CommandServices) = subcommand(
     name = "give",
     permission = "ecoscrolls.command.give"
 ) {
     executes {
         val receiver = player(0, "needs-player")
         val scrollId = argument(1, "needs-scroll")
-        val amount = intOrDefault(2, 1)
+        val amount = intOrDefault(index = 2, default = 1)
 
         if (amount <= 0) {
             fail("invalid-amount")
         }
 
-        val scroll = Scrolls[scrollId] ?: fail("invalid-scroll")
-        val itemStack = scroll.item.apply { this.amount = amount }
+        val scroll = services.scrolls.find(scrollId) ?: fail("invalid-scroll")
+        val itemStack = scroll.itemStack.apply { this.amount = amount }
 
         receiver.runOwned(plugin) {
             receiver.giveOrDrop(itemStack)
@@ -40,7 +39,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
     completes {
         when (args.size) {
             1 -> playerNames()
-            2 -> Scrolls.values().map { it.id }
+            2 -> services.scrolls.all().map { it.id }
             AMOUNT_ARGS -> itemAmountCompletions
             else -> emptyList()
         }
