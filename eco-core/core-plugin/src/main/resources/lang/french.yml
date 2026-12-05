@@ -1,0 +1,65 @@
+# French text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#1e3c72&lEcoScrolls&r &8» &r"
+  no-permission: "&cTu n'as pas la permission de faire ça !"
+  not-player: "&cCette commande doit être exécutée par un joueur"
+  invalid-command: "&cSous-commande inconnue !"
+  reloaded: "Rechargé en %time%ms ! %count% parchemins chargés."
+
+  all: "Tous"
+  needs-player: "&cTu dois indiquer un joueur !"
+  needs-scroll: "&cTu dois indiquer un parchemin !"
+  invalid-player: "&cTu dois indiquer un joueur !"
+  invalid-scroll: "&cTu dois indiquer un parchemin !"
+  invalid-amount: "&cTu dois indiquer une quantité positive !"
+  needs-item: "&cLe joueur doit tenir un objet !"
+  give-success: "%scroll%&r donné à %player%&r !"
+  open-success: "Table d'inscription ouverte pour %player%&r !"
+  inscribed-item: "%scroll%&r inscrit sur l'objet de %player%&r !"
+
+  denied-type-limit: "&cInscription refusée ! La limite du type est atteinte."
+  denied-max-level: "&cInscription refusée ! Le niveau maximum est atteint."
+  denied-global-limit: "&cInscription refusée ! La limite globale est atteinte."
+  denied-cannot-afford: "&cInscription refusée ! Tu n'as pas les moyens d'inscrire ce parchemin."
+  denied-conditions: "&cInscription refusée ! Les conditions pour inscrire ce parchemin ne sont pas remplies."
+  denied-other: "&cInscription refusée ! Ce parchemin ne peut pas être inscrit sur cet objet."
+
+configs:
+  config:
+    gui:
+      title: "Table d'inscription"
+      close:
+        name: "&cFermer"
+      allow:
+        name: "&aInscrire l'objet"
+        lore:
+          - "&7Inscris %scroll% &7sur"
+          - "&7l'objet de gauche pour lui donner"
+          - "&7une nouvelle capacité ou un effet."
+          - ""
+          - "&7Prix :"
+          - "%price%"
+          - ""
+          - "&eClique pour inscrire !"
+      deny:
+        name: "&cInscription impossible"
+        lore:
+          - "&7Tu ne peux pas inscrire cet objet avec ça !"
+      empty:
+        name: "&aInscrire l'objet"
+        lore:
+          - "&7Place un objet à gauche et"
+          - "&7un parchemin à droite pour l'inscrire."

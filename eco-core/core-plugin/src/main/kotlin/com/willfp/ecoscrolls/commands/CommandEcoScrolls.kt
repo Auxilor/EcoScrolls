@@ -1,31 +1,20 @@
 package com.willfp.ecoscrolls.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecoscrolls.plugin
-import org.bukkit.command.CommandSender
+import wiki.ecohub.core.command.command
+import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandEcoScrolls : PluginCommand(
-    plugin,
-    "ecoscrolls",
-    "ecoscrolls.command.ecoscrolls",
-    false
+internal fun EcoPlugin.ecoScrollsCommand(services: CommandServices) = command(
+    name = "ecoscrolls",
+    permission = "ecoscrolls.command.ecoscrolls"
 ) {
-    init {
-        this.addSubcommand(CommandReload)
-            .addSubcommand(CommandGive)
-            .addSubcommand(CommandInscribeDirect)
-            .addSubcommand(CommandOpen)
-    }
+    aliases("scrolls")
 
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender.sendMessage(
-            plugin.langYml.getMessage("invalid-command")
-        )
-    }
-
-    override fun getAliases(): List<String> {
-        return listOf(
-            "scrolls"
-        )
-    }
+    reloadSubcommand(
+        "ecoscrolls.command.reload",
+        "count" to { services.scrolls.all().size }
+    )
+    giveCommand(services)
+    inscribeDirectCommand(services)
+    openCommand(services)
 }

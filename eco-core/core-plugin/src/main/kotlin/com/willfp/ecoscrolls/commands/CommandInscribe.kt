@@ -1,20 +1,14 @@
 package com.willfp.ecoscrolls.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecoscrolls.gui.inscriptionTable
-import com.willfp.ecoscrolls.plugin
-import org.bukkit.command.CommandSender
-import org.bukkit.entity.Player
+import com.willfp.ecoscrolls.inscription.ui.InscriptionTable
+import wiki.ecohub.core.command.playerCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandInscribe : PluginCommand(
-    plugin,
-    "inscribe",
-    "ecoscrolls.command.inscribe",
-    true
+internal fun EcoPlugin.inscribeCommand(table: InscriptionTable) = playerCommand(
+    name = "inscribe",
+    permission = "ecoscrolls.command.inscribe"
 ) {
-    override fun onExecute(player: CommandSender, args: List<String>) {
-        player as Player
-
-        inscriptionTable.open(player)
+    executes {
+        table.openInscriptionTable(sender)
     }
 }
