@@ -1,8 +1,8 @@
 package com.willfp.ecoscrolls.inscription.integration
 
+import com.willfp.ecoscrolls.api.inscription.InscriptionDenialReason
 import com.willfp.ecoscrolls.inscription.service.InscriptionRules
 import com.willfp.ecoscrolls.inscription.service.InscriptionService
-import com.willfp.ecoscrolls.scrolls.model.InscriptionDenialReason
 import com.willfp.ecoscrolls.scrolls.service.Scroll
 import com.willfp.ecoscrolls.scrolls.service.ScrollItemStore
 import org.bukkit.entity.Player

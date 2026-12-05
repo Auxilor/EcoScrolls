@@ -1,7 +1,9 @@
 package com.willfp.ecoscrolls.inscription.model
 
+import com.willfp.ecoscrolls.api.limit.ScrollLimitsManager
+
 /** The scroll limit of an item with no limit. */
-const val UNLIMITED = Int.MAX_VALUE
+const val UNLIMITED = ScrollLimitsManager.UNLIMITED
 
 /**
  * An item's scroll limit before bonuses: [stored] when set on the item, else the lowest of its

@@ -22,6 +22,10 @@ class ScrollLimitStore {
         }
     }
 
+    fun setStoredLimit(item: ItemStack, limit: Int?) {
+        setStoredLimit(item.fast().persistentDataContainer, limit)
+    }
+
     fun bonus(item: ItemStack): Int =
         item.fast().persistentDataContainer.get(ScrollKeys.scrollLimitBonus, PersistentDataType.INTEGER) ?: 0
 

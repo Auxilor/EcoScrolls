@@ -43,7 +43,7 @@ class ConditionHasScrollLimit(
         compileData: NoCompileData
     ): Boolean {
         val item = holder.getProvider<ItemStack>() ?: return false
-        return limits.limit(item) == UNLIMITED ||
-                limits.free(item) >= config.getDoubleFromExpression("amount", dispatcher.get<Player>())
+        return limits.getLimit(item) == UNLIMITED ||
+                limits.getFreeLimit(item) >= config.getDoubleFromExpression("amount", dispatcher.get<Player>())
     }
 }

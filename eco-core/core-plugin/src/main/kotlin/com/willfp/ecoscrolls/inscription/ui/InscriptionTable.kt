@@ -1,5 +1,6 @@
 package com.willfp.ecoscrolls.inscription.ui
 
+import com.willfp.ecoscrolls.api.menu.ScrollMenusManager
 import com.willfp.ecoscrolls.inscription.service.InscriptionRules
 import com.willfp.ecoscrolls.inscription.service.InscriptionService
 import com.willfp.ecoscrolls.scrolls.service.Scroll
@@ -44,11 +45,11 @@ class InscriptionTable(
     private val itemStore: ScrollItemStore,
     private val rules: InscriptionRules,
     private val inscription: InscriptionService
-) {
+) : ScrollMenusManager {
     @Volatile
     private var menu: Menu? = null
 
-    fun open(player: Player) {
+    override fun openInscriptionTable(player: Player) {
         menu?.open(player)
     }
 

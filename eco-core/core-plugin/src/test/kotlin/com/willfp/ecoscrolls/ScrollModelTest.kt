@@ -1,7 +1,7 @@
 package com.willfp.ecoscrolls
 
+import com.willfp.ecoscrolls.api.inscription.InscriptionDenialReason
 import com.willfp.ecoscrolls.scrolls.model.InscriptionCheck
-import com.willfp.ecoscrolls.scrolls.model.InscriptionDenialReason
 import com.willfp.ecoscrolls.scrolls.model.denialReason
 import com.willfp.ecoscrolls.scrolls.model.limitCost
 import com.willfp.ecoscrolls.scrolls.model.sortByLoreOrder

@@ -9,6 +9,6 @@ internal fun EcoPlugin.inscribeCommand(table: InscriptionTable) = playerCommand(
     permission = "ecoscrolls.command.inscribe"
 ) {
     executes {
-        table.open(sender)
+        table.openInscriptionTable(sender)
     }
 }

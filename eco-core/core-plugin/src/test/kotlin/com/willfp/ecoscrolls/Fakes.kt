@@ -1,5 +1,8 @@
 package com.willfp.ecoscrolls
 
+import com.willfp.ecoscrolls.api.scroll.ScrollLooks
+import com.willfp.ecoscrolls.api.scroll.ScrollRelations
+import com.willfp.ecoscrolls.api.scroll.ScrollRequirement
 import com.willfp.ecoscrolls.core.event.EventDispatcher
 import com.willfp.ecoscrolls.core.registry.ConfigDrivenRegistry
 import com.willfp.ecoscrolls.scrolls.service.InscribedScrollStore
@@ -8,9 +11,6 @@ import com.willfp.ecoscrolls.scrolls.service.ScrollEffects
 import com.willfp.ecoscrolls.scrolls.service.ScrollInscription
 import com.willfp.ecoscrolls.scrolls.service.ScrollItem
 import com.willfp.ecoscrolls.scrolls.service.ScrollLevel
-import com.willfp.ecoscrolls.scrolls.service.ScrollLooks
-import com.willfp.ecoscrolls.scrolls.service.ScrollRelations
-import com.willfp.ecoscrolls.scrolls.service.ScrollRequirement
 import com.willfp.ecoscrolls.scrolls.service.ScrollRules
 import com.willfp.ecoscrolls.scrolls.service.ScrollService
 import com.willfp.ecoscrolls.scrolls.service.ScrollType
@@ -18,12 +18,12 @@ import com.willfp.ecoscrolls.targets.service.Target
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
+import java.util.concurrent.CopyOnWriteArrayList
 import org.bukkit.NamespacedKey
 import org.bukkit.event.Cancellable
 import org.bukkit.event.Event
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.platform.namespacedKeyOf
-import java.util.concurrent.CopyOnWriteArrayList
 
 /** Lets `ScrollKeys` build keys without a running eco. */
 fun offlineKeys() {
@@ -52,7 +52,7 @@ fun scroll(
             lore = emptyList(),
             placeholders = emptyMap()
         ),
-        item = ScrollItem(mockk(), null),
+        item = ScrollItem(mockk(relaxed = true), null),
         rules = ScrollRules(
             maxLevel = 3,
             maxUses = 1,

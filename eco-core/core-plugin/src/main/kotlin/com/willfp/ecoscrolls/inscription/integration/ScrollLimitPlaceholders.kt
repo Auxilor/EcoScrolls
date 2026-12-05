@@ -18,8 +18,8 @@ class ScrollLimitPlaceholders(
         object : DynamicPlaceholderTemplate(plugin, PATTERN) {
             override fun getValue(args: String, context: PlaceholderContext): String {
                 val item = context.itemStack ?: return ""
-                val limit = limits.limit(item)
-                val used = limits.used(item)
+                val limit = limits.getLimit(item)
+                val used = limits.getUsedLimit(item)
 
                 return when {
                     args == "limit_used" -> used.toString()

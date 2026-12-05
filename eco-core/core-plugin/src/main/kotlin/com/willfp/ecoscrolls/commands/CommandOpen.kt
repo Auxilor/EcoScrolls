@@ -15,7 +15,7 @@ internal fun CommandBuilder<CommandSender>.openCommand(services: CommandServices
         val target = Bukkit.getPlayer(argument(0, "needs-player")) ?: fail("invalid-player")
 
         target.runOwned(plugin) {
-            services.table.open(target)
+            services.table.openInscriptionTable(target)
 
             sender.sendMessage(
                 plugin.langYml.getMessage("open-success", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)

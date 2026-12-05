@@ -33,26 +33,26 @@ class ScrollLimitServiceTest {
 
     @Test
     fun `base uses target limits`() {
-        assertEquals(2, limits(listOf(target(limit = 4), target(limit = 2), target(limit = null))).baseLimit(item))
+        assertEquals(2, limits(listOf(target(limit = 4), target(limit = 2), target(limit = null))).getBaseLimit(item))
     }
 
     @Test
     fun `base uses the global limit`() {
-        assertEquals(3, limits(listOf(target(limit = 9)), global = 3).baseLimit(item))
+        assertEquals(3, limits(listOf(target(limit = 9)), global = 3).getBaseLimit(item))
     }
 
     @Test
     fun `stored limit overrides`() {
         stored = 6
 
-        assertEquals(6, limits(listOf(target(limit = 1))).baseLimit(item))
+        assertEquals(6, limits(listOf(target(limit = 1))).getBaseLimit(item))
     }
 
     @Test
     fun `limit adds the bonus`() {
         bonus = 2
 
-        assertEquals(5, limits(global = 3).limit(item))
+        assertEquals(5, limits(global = 3).getLimit(item))
     }
 
     @Test
@@ -61,14 +61,14 @@ class ScrollLimitServiceTest {
         inscribed.put(scroll("b", levelsPerLimit = 2), 3)
         inscribed.put(scroll("c", levelsPerLimit = 0), 3)
 
-        assertEquals(3, limits().used(item))
+        assertEquals(3, limits().getUsedLimit(item))
     }
 
     @Test
     fun `free is limit minus used`() {
         inscribed.put(scroll("a"), 1)
 
-        assertEquals(2, limits(global = 3).free(item))
+        assertEquals(2, limits(global = 3).getFreeLimit(item))
     }
 
     @Test
@@ -85,6 +85,24 @@ class ScrollLimitServiceTest {
     fun `add limit stores the bonus`() {
         assertTrue(limits(global = 3).addLimit(item, 2.0))
         assertEquals(2, bonus)
+    }
+
+    @Test
+    fun `stored limit is set`() {
+        every { store.setStoredLimit(any<ItemStack>(), any()) } answers { stored = secondArg() }
+
+        limits().setStoredLimit(item, 4)
+
+        assertEquals(4, limits().getStoredLimit(item))
+        assertEquals(4, limits().getBaseLimit(item))
+    }
+
+    @Test
+    fun `bonus is read`() {
+        bonus = -2
+
+        assertEquals(-2, limits(global = 5).getBonusLimit(item))
+        assertEquals(3, limits(global = 5).getLimit(item))
     }
 
     @Test

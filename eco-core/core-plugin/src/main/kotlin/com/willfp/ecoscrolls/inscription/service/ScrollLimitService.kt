@@ -1,5 +1,6 @@
 package com.willfp.ecoscrolls.inscription.service
 
+import com.willfp.ecoscrolls.api.limit.ScrollLimitsManager
 import com.willfp.ecoscrolls.inscription.model.UNLIMITED
 import com.willfp.ecoscrolls.inscription.model.addedBonus
 import com.willfp.ecoscrolls.inscription.model.baseLimit
@@ -17,34 +18,43 @@ class ScrollLimitService(
     private val targets: TargetService,
     private val store: ScrollLimitStore,
     private val globalLimit: () -> Int
-) {
-    fun baseLimit(item: ItemStack): Int = baseLimit(
-        store.storedLimit(item),
-        targets.targetsOf(item).mapNotNull { it.scrollLimitFor(item) },
-        globalLimit()
+) : ScrollLimitsManager {
+    override fun getBaseLimit(itemStack: ItemStack): Int = baseLimit(
+        stored = store.storedLimit(itemStack),
+        targetLimits = targets.targetsOf(itemStack).mapNotNull { it.scrollLimitFor(itemStack) },
+        global = globalLimit()
     )
 
+    override fun getStoredLimit(itemStack: ItemStack): Int? = store.storedLimit(itemStack)
+
+    override fun setStoredLimit(itemStack: ItemStack, limit: Int?) {
+        store.setStoredLimit(itemStack, limit)
+    }
+
+    override fun getBonusLimit(itemStack: ItemStack): Int = store.bonus(itemStack)
+
     /** The base limit plus effect bonuses; [UNLIMITED] for no limit. */
-    fun limit(item: ItemStack): Int = totalLimit(base = baseLimit(item), bonus = store.bonus(item))
+    override fun getLimit(itemStack: ItemStack): Int =
+        totalLimit(base = getBaseLimit(itemStack), bonus = store.bonus(itemStack))
 
-    fun used(item: ItemStack): Int = inscribed.inscribed(item).sumOf { it.scroll.limitCost(it.level) }
+    override fun getUsedLimit(itemStack: ItemStack): Int =
+        inscribed.inscribed(itemStack).sumOf { it.scroll.limitCost(it.level) }
 
-    fun free(item: ItemStack): Int = freeLimit(limit = limit(item), used = used(item))
+    override fun getFreeLimit(itemStack: ItemStack): Int =
+        freeLimit(limit = getLimit(itemStack), used = getUsedLimit(itemStack))
 
     /** If one more level of [scroll], now at [level], would go over the limit of [item]. */
-    fun exceeds(item: ItemStack, scroll: Scroll, level: Int): Boolean =
-        exceedsLimit(
-            addedCost = scroll.limitCost(level + 1) - scroll.limitCost(level),
-            limit = limit(item),
-            used = used(item)
-        )
+    fun exceeds(item: ItemStack, scroll: Scroll, level: Int): Boolean = exceedsLimit(
+        addedCost = scroll.limitCost(level + 1) - scroll.limitCost(level),
+        limit = getLimit(item),
+        used = getUsedLimit(item)
+    )
 
-    /** Adds [amount] to the limit of [item]; false, with nothing changed, when it has no limit. */
-    fun addLimit(item: ItemStack, amount: Double): Boolean {
-        val base = baseLimit(item)
+    override fun addLimit(itemStack: ItemStack, amount: Double): Boolean {
+        val base = getBaseLimit(itemStack)
 
         if (base != UNLIMITED) {
-            store.setBonus(item, addedBonus(store.bonus(item), amount, base))
+            store.setBonus(itemStack, addedBonus(store.bonus(itemStack), amount, base))
         }
 
         return base != UNLIMITED

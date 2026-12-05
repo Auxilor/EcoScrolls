@@ -2,10 +2,10 @@ package com.willfp.ecoscrolls
 
 import com.willfp.ecoscrolls.api.event.ScrollInscribeEvent
 import com.willfp.ecoscrolls.api.event.ScrollTryInscribeEvent
+import com.willfp.ecoscrolls.api.inscription.InscriptionDenialReason
 import com.willfp.ecoscrolls.inscription.integration.InscriptionSettings
 import com.willfp.ecoscrolls.inscription.service.InscriptionRules
 import com.willfp.ecoscrolls.inscription.service.InscriptionService
-import com.willfp.ecoscrolls.scrolls.model.InscriptionDenialReason
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify

@@ -1,10 +1,10 @@
 package com.willfp.ecoscrolls
 
+import com.willfp.ecoscrolls.api.inscription.InscriptionDenialReason
+import com.willfp.ecoscrolls.api.scroll.ScrollRelations
 import com.willfp.ecoscrolls.inscription.service.InscriptionRules
 import com.willfp.ecoscrolls.inscription.service.ScrollLimitService
-import com.willfp.ecoscrolls.scrolls.model.InscriptionDenialReason
 import com.willfp.ecoscrolls.scrolls.service.Scroll
-import com.willfp.ecoscrolls.scrolls.service.ScrollRelations
 import com.willfp.ecoscrolls.scrolls.service.ScrollType
 import io.mockk.every
 import io.mockk.mockk

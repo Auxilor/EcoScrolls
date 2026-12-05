@@ -1,5 +1,7 @@
 package com.willfp.ecoscrolls.scrolls.service
 
+import com.willfp.ecoscrolls.api.item.ScrollItemsManager
+import com.willfp.ecoscrolls.api.scroll.Scroll as ApiScroll
 import com.willfp.ecoscrolls.core.persistence.ScrollKeys
 import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataContainer
@@ -9,7 +11,7 @@ import wiki.ecohub.game.item.fast
 /** Which scroll a scroll item is, and how many uses it has left. */
 class ScrollItemStore(
     private val scrolls: ScrollService
-) {
+) : ScrollItemsManager {
     fun scrollOf(container: PersistentDataContainer): Scroll? =
         scrolls.find(container.get(ScrollKeys.scroll, PersistentDataType.STRING))
 
@@ -37,21 +39,31 @@ class ScrollItemStore(
         }
     }
 
-    fun setUsesLeft(item: ItemStack, uses: Int) {
-        setUsesLeft(item.fast().persistentDataContainer, uses)
+    override fun setUsesLeft(itemStack: ItemStack, uses: Int) {
+        setUsesLeft(itemStack.fast().persistentDataContainer, uses)
     }
 
     /** Takes one use from a scroll item, and one item off the stack when it runs out. */
-    fun useScroll(item: ItemStack) {
-        if (scrollOf(item) == null) {
+    override fun useScroll(itemStack: ItemStack) {
+        if (scrollOf(itemStack) == null) {
             return
         }
 
-        val left = usesLeft(item) - 1
-        setUsesLeft(item, left)
+        val left = usesLeft(itemStack) - 1
+        setUsesLeft(itemStack, left)
 
         if (left <= 0) {
-            item.amount--
+            itemStack.amount--
         }
     }
+
+    override fun createItem(scroll: ApiScroll, amount: Int): ItemStack? {
+        val stack = scrolls.loaded(scroll)?.itemStack ?: return null
+        stack.amount = amount
+        return stack
+    }
+
+    override fun getScroll(itemStack: ItemStack): Scroll? = scrollOf(itemStack)
+
+    override fun getUsesLeft(itemStack: ItemStack): Int = usesLeft(itemStack)
 }

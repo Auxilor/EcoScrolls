@@ -1,11 +1,11 @@
 package com.willfp.ecoscrolls.inscription.service
 
+import com.willfp.ecoscrolls.api.inscription.InscriptionDenialReason
+import com.willfp.ecoscrolls.api.scroll.ScrollRequirement
 import com.willfp.ecoscrolls.scrolls.model.InscriptionCheck
-import com.willfp.ecoscrolls.scrolls.model.InscriptionDenialReason
 import com.willfp.ecoscrolls.scrolls.model.denialReason
 import com.willfp.ecoscrolls.scrolls.service.InscribedScrollStore
 import com.willfp.ecoscrolls.scrolls.service.Scroll
-import com.willfp.ecoscrolls.scrolls.service.ScrollRequirement
 import com.willfp.ecoscrolls.scrolls.service.ScrollService
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack

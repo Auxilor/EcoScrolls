@@ -16,6 +16,7 @@ import com.willfp.ecoscrolls.inscription.integration.ScrollLimitArgParser
 import com.willfp.ecoscrolls.inscription.integration.ScrollLimitPlaceholders
 import com.willfp.ecoscrolls.inscription.service.InscriptionRules
 import com.willfp.ecoscrolls.inscription.service.InscriptionService
+import com.willfp.ecoscrolls.inscription.service.ScrollInscriptionService
 import com.willfp.ecoscrolls.inscription.service.ScrollLimitService
 import com.willfp.ecoscrolls.inscription.service.ScrollLimitStore
 import com.willfp.ecoscrolls.inscription.ui.InscriptionTable
@@ -29,6 +30,7 @@ import com.willfp.ecoscrolls.scrolls.integration.ScrollTypeLoader
 import com.willfp.ecoscrolls.scrolls.integration.TypesYml
 import com.willfp.ecoscrolls.scrolls.service.InscribedScrollStore
 import com.willfp.ecoscrolls.scrolls.service.Scroll
+import com.willfp.ecoscrolls.scrolls.service.ScrollCatalogueService
 import com.willfp.ecoscrolls.scrolls.service.ScrollItemStore
 import com.willfp.ecoscrolls.scrolls.service.ScrollLevel
 import com.willfp.ecoscrolls.scrolls.service.ScrollService
@@ -102,7 +104,13 @@ class EcoScrollsPlugin : EcoPlugin() {
 
         server.servicesManager.register(
             EcoScrollsApi::class.java,
-            EcoScrollsServices(scrolls),
+            EcoScrollsServices(
+                scrolls = ScrollCatalogueService(scrolls, types, targets),
+                items = itemStore,
+                inscriptions = ScrollInscriptionService(scrolls, inscribed, rules, inscription),
+                limits = limits,
+                menus = table
+            ),
             this,
             ServicePriority.Normal
         )

@@ -1,5 +1,8 @@
 package com.willfp.ecoscrolls.scrolls.integration
 
+import com.willfp.ecoscrolls.api.scroll.ScrollLooks
+import com.willfp.ecoscrolls.api.scroll.ScrollRelations
+import com.willfp.ecoscrolls.api.scroll.ScrollRequirement
 import com.willfp.ecoscrolls.core.error.LoadContext
 import com.willfp.ecoscrolls.core.registry.ConfigLoader
 import com.willfp.ecoscrolls.scrolls.service.Scroll
@@ -7,9 +10,6 @@ import com.willfp.ecoscrolls.scrolls.service.ScrollEffects
 import com.willfp.ecoscrolls.scrolls.service.ScrollInscription
 import com.willfp.ecoscrolls.scrolls.service.ScrollItem
 import com.willfp.ecoscrolls.scrolls.service.ScrollItemStore
-import com.willfp.ecoscrolls.scrolls.service.ScrollLooks
-import com.willfp.ecoscrolls.scrolls.service.ScrollRelations
-import com.willfp.ecoscrolls.scrolls.service.ScrollRequirement
 import com.willfp.ecoscrolls.scrolls.service.ScrollRules
 import com.willfp.ecoscrolls.scrolls.service.ScrollType
 import com.willfp.ecoscrolls.scrolls.service.ScrollTypeService
