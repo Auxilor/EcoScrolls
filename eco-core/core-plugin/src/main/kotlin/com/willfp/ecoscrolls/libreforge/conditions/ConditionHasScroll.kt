@@ -11,14 +11,15 @@ import wiki.ecohub.rules.holder.ProvidedHolder
 import wiki.ecohub.rules.holder.holders
 
 object ConditionHasScroll : Condition<NoCompileData>("has_scroll") {
-    override val description = "Passes when the dispatcher has the specified scroll inscribed at or above the given level."
+    override val description =
+        "Passes when the dispatcher has the specified scroll inscribed at or above the given level."
 
     override val categories = setOf("inventory")
 
     override val arguments = arguments {
         require(
-            "scroll",
-            "You must specify the scroll!",
+            name = "scroll",
+            message = "You must specify the scroll!",
             description = "The id of the scroll that must be inscribed.",
             type = ArgType.STRING
         )
