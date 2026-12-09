@@ -41,7 +41,7 @@ class EffectApplyRandomScroll(
         )
         optional(
             "allow_unsafe",
-            description = "If true, scrolls that the item does not meet the inscription requirements for can still be chosen.",
+            description = "If true, scrolls the item does not meet the requirements for can still be chosen.",
             type = ArgType.BOOLEAN,
             default = "false"
         )

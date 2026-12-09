@@ -26,8 +26,8 @@ class EffectUninscribeItem(
 
     override val arguments = arguments {
         require(
-            "scroll",
-            "You must specify the scroll!",
+            name = "scroll",
+            message = "You must specify the scroll!",
             description = "The id of the scroll to remove or decrease on the item.",
             type = ArgType.STRING
         )
