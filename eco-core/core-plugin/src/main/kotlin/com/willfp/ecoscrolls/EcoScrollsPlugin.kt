@@ -48,7 +48,7 @@ import wiki.ecohub.core.stdlib.NamedValue
 import wiki.ecohub.game.block.guard.preventPlacing
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.modules.menus.drag.DragAndDropHandlers
-import wiki.ecohub.modules.recipe.Recipes
+import wiki.ecohub.modules.recipe.crafting.Recipes
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerHolderPlaceholderProvider
 import wiki.ecohub.rules.holder.registerHolderProvider

@@ -10,8 +10,8 @@ import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.fast
 import wiki.ecohub.modules.menus.component.GUIComponent
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.menus.onLeftClick
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.onLeftClick
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.CustomSlot
 import wiki.ecohub.modules.menus.slot.Slot
 import wiki.ecohub.modules.menus.slot.captive.CaptiveItemChangeEvent
