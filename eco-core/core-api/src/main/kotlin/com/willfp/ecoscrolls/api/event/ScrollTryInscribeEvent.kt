@@ -14,6 +14,7 @@ import org.bukkit.inventory.ItemStack
 class ScrollTryInscribeEvent(
     player: Player,
     override val scroll: Scroll,
+    /** The item being inscribed. */
     val itemStack: ItemStack
 ) : PlayerEvent(player), Cancellable, ScrollEvent {
     private var cancelled = false
@@ -26,7 +27,9 @@ class ScrollTryInscribeEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Bukkit handler list holder. */
     companion object {
+        /** The handlers for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

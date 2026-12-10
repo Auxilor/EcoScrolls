@@ -2,6 +2,7 @@ package com.willfp.ecoscrolls.api.scroll
 
 /** A scroll loaded from `scrolls/<id>.yml`. */
 interface Scroll {
+    /** The id, from the file name. */
     val id: String
 
     /** The `name`, with colour codes. */

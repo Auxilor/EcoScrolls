@@ -12,6 +12,8 @@ data class ScrollRelations(
 
 /** One `requirements` entry: [scrollId] at [level] or above, at least level 1 when null. */
 data class ScrollRequirement(
+    /** The id of the required scroll. */
     val scrollId: String,
+    /** The lowest level needed, or null for level 1. */
     val level: Int?
 )

@@ -24,7 +24,14 @@ interface EcoScrollsApi {
     /** Opening the inscription table: `/inscribe` and `/ecoscrolls open`. */
     val menus: ScrollMenusManager
 
+    /** Lookup of the registered API. */
     companion object {
+        /**
+         * Gets the API registered by EcoScrolls.
+         *
+         * @return The API.
+         * @throws IllegalStateException If EcoScrolls is not enabled.
+         */
         @JvmStatic
         fun get(): EcoScrollsApi =
             Bukkit.getServicesManager().load(EcoScrollsApi::class.java) ?: error("EcoScrolls is not enabled")

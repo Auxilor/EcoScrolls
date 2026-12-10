@@ -10,11 +10,14 @@ import org.bukkit.inventory.ItemStack
 class ScrollInscribeEvent(
     player: Player,
     override val scroll: Scroll,
+    /** The item that was inscribed. */
     val itemStack: ItemStack
 ) : PlayerEvent(player), ScrollEvent {
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Bukkit handler list holder. */
     companion object {
+        /** The handlers for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

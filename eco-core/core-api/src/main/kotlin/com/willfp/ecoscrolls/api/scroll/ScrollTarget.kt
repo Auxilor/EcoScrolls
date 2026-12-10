@@ -4,6 +4,7 @@ import org.bukkit.inventory.ItemStack
 
 /** A group of items scrolls can be inscribed on, from `targets.yml`, or the built-in `all` target. */
 interface ScrollTarget {
+    /** The id, from `targets.yml`, or `all`. */
     val id: String
 
     /** The `display-name`, formatted. */

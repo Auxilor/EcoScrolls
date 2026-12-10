@@ -1,7 +1,10 @@
 package com.willfp.ecoscrolls.api.inscription
 
-/** Why an item cannot take a scroll; [messageKey] is the lang.yml key shown, null for none. */
-enum class InscriptionDenialReason(val messageKey: String?) {
+/** Why an item cannot take a scroll. */
+enum class InscriptionDenialReason(
+    /** The `lang.yml` key of the message shown, or null for none. */
+    val messageKey: String?
+) {
     /** The item already has as many scrolls of this scroll's type as the type allows. */
     TYPE_LIMIT("denied-type-limit"),
 

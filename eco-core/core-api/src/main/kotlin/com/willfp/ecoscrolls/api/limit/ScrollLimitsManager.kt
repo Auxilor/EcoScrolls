@@ -39,6 +39,7 @@ interface ScrollLimitsManager {
      */
     fun addLimit(itemStack: ItemStack, amount: Double): Boolean
 
+    /** Constants for scroll limits. */
     companion object {
         /** The limit of an item with no limit. */
         const val UNLIMITED: Int = Int.MAX_VALUE
