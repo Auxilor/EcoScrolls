@@ -1,130 +1,99 @@
 package com.willfp.ecoscrolls.commands
 
-import com.willfp.eco.core.command.impl.Subcommand
-import com.willfp.eco.util.StringUtils
-import com.willfp.eco.util.savedDisplayName
-import com.willfp.ecoscrolls.plugin
-import com.willfp.ecoscrolls.runOwned
-import com.willfp.ecoscrolls.scrolls.Scroll
-import com.willfp.ecoscrolls.scrolls.Scrolls
-import com.willfp.ecoscrolls.scrolls.getScrollLevel
-import com.willfp.ecoscrolls.scrolls.scrolls
+import com.willfp.ecoscrolls.scrolls.service.Scroll
+import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
-import org.bukkit.util.StringUtil
+import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.core.command.CommandContext
+import wiki.ecohub.game.entity.player.PlayerUtils
+import wiki.ecohub.game.entity.runOwned
+import wiki.ecohub.ui.text.StringUtils
 
-object CommandInscribeDirect : Subcommand(
-    plugin,
-    "inscribe",
-    "ecoscrolls.command.inscribedirect",
-    false
+private const val DEFAULT_MAX_LEVEL = 5
+
+/**
+ * A player inscribes their own held item; the console names the player first. Checks after the
+ * region switch reply directly, as they may run off the command's thread.
+ */
+internal fun CommandBuilder<CommandSender>.inscribeDirectCommand(services: CommandServices) = subcommand(
+    name = "inscribe",
+    permission = "ecoscrolls.command.inscribedirect"
 ) {
-    override fun onExecute(sender: CommandSender, rawArgs: List<String>) {
-        var args = rawArgs
-        var player = sender as? Player
+    executes {
+        val self = sender as? Player
+        val target = self ?: argument(0, "invalid-player", "invalid-player") { Bukkit.getPlayer(it) }
+        val offset = if (self == null) 1 else 0
 
-        if (sender !is Player) {
-            player = notifyPlayerRequired(args.getOrNull(0), "invalid-player")
-            args = rawArgs.subList(1, rawArgs.size)
-        }
-
-        val target = player ?: return
-
-        val scroll = notifyNull(
-            args.getOrNull(0)?.lowercase()?.let { Scrolls[it] },
-            "invalid-scroll"
-        )
-
-        val level = args.getOrNull(1)?.toIntOrNull() ?: 1
+        val scroll = args.getOrNull(offset)?.let { services.scrolls.find(it.lowercase()) } ?: fail("invalid-scroll")
+        val level = args.getOrNull(offset + 1)?.toIntOrNull() ?: 1
 
         if (level > scroll.maxLevel) {
-            sender.sendMessage(plugin.langYml.getMessage("denied-max-level"))
-            return
+            fail("denied-max-level")
         }
 
-        target.runOwned { inscribe(sender, target, scroll, level) }
+        target.runOwned(plugin) { inscribe(services, target, scroll, level) }
     }
 
-    private fun inscribe(sender: CommandSender, target: Player, scroll: Scroll, level: Int) {
-        val item = target.inventory.itemInMainHand
+    completes {
+        val rest = if (sender is Player) args else args.drop(1)
 
-        if (item.type.isAir) {
-            sender.sendMessage(plugin.langYml.getMessage("needs-item"))
-            return
-        }
-
-        val currentLevel = item.getScrollLevel(scroll)?.level ?: 0
-
-        val inscribed = when {
-            level <= 0 -> {
-                item.scrolls = item.scrolls.filter { it.scroll != scroll }.toSet()
-                true
-            }
-            level < currentLevel -> {
-                item.scrolls = item.scrolls.filter { it.scroll != scroll }.toSet() + scroll.getLevel(level)
-                true
-            }
-            else -> {
-                inscribeLevels(sender, item, scroll, level - currentLevel)
-            }
-        }
-
-        if (inscribed) {
-            sender.sendMessage(
-                plugin.langYml.getMessage("inscribed-item", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
-                    .replace("%scroll%", scroll.name)
-                    .replace("%player%", target.savedDisplayName)
-            )
+        when (rest.size) {
+            1 -> services.scrolls.all().map { it.id }
+            2 -> (0..(services.scrolls.find(rest[0].lowercase())?.maxLevel ?: DEFAULT_MAX_LEVEL)).map { it.toString() }
+            else -> emptyList()
         }
     }
+}
 
-    private fun inscribeLevels(sender: CommandSender, item: ItemStack, scroll: Scroll, times: Int): Boolean {
-        repeat(times) {
-            val denialReason = scroll.getDenialReason(item)
-            if (denialReason != null) {
-                sender.sendMessage(plugin.langYml.getMessage(denialReason.messageKey ?: "denied-other"))
-                return false
-            }
-            scroll.inscribe(item)
-        }
-        return true
+private fun CommandContext<CommandSender>.inscribe(
+    services: CommandServices,
+    target: Player,
+    scroll: Scroll,
+    level: Int
+) {
+    val item = target.inventory.itemInMainHand
+
+    if (item.type.isAir) {
+        reply("needs-item")
+        return
     }
 
-    override fun tabComplete(sender: CommandSender, rawArgs: List<String>): List<String> {
-        val completions = mutableListOf<String>()
+    val currentLevel = services.inscribed.levelOf(item, scroll)
 
-        var args = rawArgs
-
-        if (sender !is Player) {
-            args = rawArgs.subList(1, rawArgs.size)
-        }
-
-        if (args.size == 1) {
-            StringUtil.copyPartialMatches(
-                args[0],
-                Scrolls.values().map { it.id },
-                completions
-            )
-        }
-
-        if (args.size == 2) {
-            val scroll = Scrolls[args[0].lowercase()]
-
-            val levels = if (scroll != null) {
-                val maxLevel = scroll.maxLevel
-                (0..maxLevel).toList()
-            } else {
-                (0..5).toList()
-            }
-
-            StringUtil.copyPartialMatches(
-                args[1],
-                levels.map { it.toString() },
-                completions
-            )
-        }
-
-        return completions
+    val inscribed = if (level < currentLevel || level <= 0) {
+        services.inscribed.setLevel(item, scroll, level)
+        true
+    } else {
+        inscribeLevels(services, item, scroll, level - currentLevel)
     }
+
+    if (inscribed) {
+        sender.sendMessage(
+            plugin.langYml.getMessage("inscribed-item", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
+                .replace(oldValue = "%scroll%", newValue = scroll.name)
+                .replace(oldValue = "%player%", newValue = PlayerUtils.getSavedDisplayName(target))
+        )
+    }
+}
+
+private fun CommandContext<CommandSender>.inscribeLevels(
+    services: CommandServices,
+    item: ItemStack,
+    scroll: Scroll,
+    times: Int
+): Boolean {
+    repeat(times) {
+        val denialReason = services.rules.denialReason(item, scroll)
+
+        if (denialReason != null) {
+            reply(denialReason.messageKey ?: "denied-other")
+            return false
+        }
+
+        services.inscription.inscribe(item, scroll)
+    }
+
+    return true
 }

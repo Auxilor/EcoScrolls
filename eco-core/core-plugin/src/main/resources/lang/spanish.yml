@@ -1,0 +1,65 @@
+# Spanish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#1e3c72&lEcoScrolls&r &8» &r"
+  no-permission: "&c¡No tienes permiso para hacer esto!"
+  not-player: "&cEste comando solo puede usarlo un jugador"
+  invalid-command: "&c¡Subcomando desconocido!"
+  reloaded: "¡Recargado en %time%ms! %count% pergaminos cargados."
+
+  all: "Todos"
+  needs-player: "&c¡Debes indicar un jugador!"
+  needs-scroll: "&c¡Debes indicar un pergamino!"
+  invalid-player: "&c¡Debes indicar un jugador!"
+  invalid-scroll: "&c¡Debes indicar un pergamino!"
+  invalid-amount: "&c¡Debes indicar una cantidad positiva!"
+  needs-item: "&c¡El jugador debe tener un objeto en la mano!"
+  give-success: "¡Has dado %scroll%&r a %player%&r!"
+  open-success: "¡Mesa de inscripción abierta para %player%&r!"
+  inscribed-item: "¡%scroll%&r inscrito en el objeto de %player%&r!"
+
+  denied-type-limit: "&c¡Inscripción denegada! Se ha alcanzado el límite del tipo."
+  denied-max-level: "&c¡Inscripción denegada! Se ha alcanzado el nivel máximo."
+  denied-global-limit: "&c¡Inscripción denegada! Se ha alcanzado el límite global."
+  denied-cannot-afford: "&c¡Inscripción denegada! No puedes permitirte inscribir este pergamino."
+  denied-conditions: "&c¡Inscripción denegada! No cumples los requisitos para inscribir este pergamino."
+  denied-other: "&c¡Inscripción denegada! Este pergamino no se puede inscribir en este objeto."
+
+configs:
+  config:
+    gui:
+      title: "Mesa de inscripción"
+      close:
+        name: "&cCerrar"
+      allow:
+        name: "&aInscribir objeto"
+        lore:
+          - "&7Inscribe %scroll% &7en"
+          - "&7el objeto de la izquierda y dale"
+          - "&7una nueva habilidad o efecto."
+          - ""
+          - "&7Precio:"
+          - "%price%"
+          - ""
+          - "&e¡Haz clic para inscribir!"
+      deny:
+        name: "&cNo se puede inscribir"
+        lore:
+          - "&7¡No puedes inscribir este objeto con esto!"
+      empty:
+        name: "&aInscribir objeto"
+        lore:
+          - "&7Coloca un objeto a la izquierda y"
+          - "&7un pergamino a la derecha para inscribirlo."

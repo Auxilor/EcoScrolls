@@ -1,0 +1,65 @@
+# Italian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#1e3c72&lEcoScrolls&r &8» &r"
+  no-permission: "&cNon hai il permesso per farlo!"
+  not-player: "&cQuesto comando deve essere eseguito da un giocatore"
+  invalid-command: "&cSottocomando sconosciuto!"
+  reloaded: "Ricaricato in %time%ms! %count% pergamene caricate."
+
+  all: "Tutti"
+  needs-player: "&cDevi specificare un giocatore!"
+  needs-scroll: "&cDevi specificare una pergamena!"
+  invalid-player: "&cDevi specificare un giocatore!"
+  invalid-scroll: "&cDevi specificare una pergamena!"
+  invalid-amount: "&cDevi specificare una quantità positiva!"
+  needs-item: "&cIl giocatore deve tenere in mano un oggetto!"
+  give-success: "Hai dato %scroll%&r a %player%&r!"
+  open-success: "Tavolo d'iscrizione aperto per %player%&r!"
+  inscribed-item: "%scroll%&r iscritta sull'oggetto di %player%&r!"
+
+  denied-type-limit: "&cIscrizione negata! Il limite del tipo è stato raggiunto."
+  denied-max-level: "&cIscrizione negata! Il livello massimo è stato raggiunto."
+  denied-global-limit: "&cIscrizione negata! Il limite globale è stato raggiunto."
+  denied-cannot-afford: "&cIscrizione negata! Non puoi permetterti di iscrivere questa pergamena."
+  denied-conditions: "&cIscrizione negata! I requisiti per iscrivere questa pergamena non sono soddisfatti."
+  denied-other: "&cIscrizione negata! Questa pergamena non può essere iscritta su questo oggetto."
+
+configs:
+  config:
+    gui:
+      title: "Tavolo d'iscrizione"
+      close:
+        name: "&cChiudi"
+      allow:
+        name: "&aIscrivi oggetto"
+        lore:
+          - "&7Iscrivi %scroll% &7sull'oggetto"
+          - "&7a sinistra, conferendogli"
+          - "&7una nuova abilità o effetto."
+          - ""
+          - "&7Prezzo:"
+          - "%price%"
+          - ""
+          - "&eClicca per iscrivere!"
+      deny:
+        name: "&cImpossibile iscrivere"
+        lore:
+          - "&7Non puoi iscrivere questo oggetto con questo!"
+      empty:
+        name: "&aIscrivi oggetto"
+        lore:
+          - "&7Metti un oggetto a sinistra e"
+          - "&7una pergamena a destra per iscriverlo."

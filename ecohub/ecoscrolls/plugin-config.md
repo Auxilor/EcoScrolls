@@ -12,7 +12,6 @@ discover-recipes: true # Whether all scroll crafting recipes are unlocked by def
 
 # Options for the Inscription Table GUI
 gui:
-  rows: 6 # Number of rows in the GUI
   title: "Inscription Table" # GUI window title
 
   mask:

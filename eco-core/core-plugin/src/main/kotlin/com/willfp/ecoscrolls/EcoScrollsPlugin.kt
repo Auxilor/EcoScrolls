@@ -1,175 +1,168 @@
 package com.willfp.ecoscrolls
 
-import com.willfp.eco.core.bstats.EcoMetricsChart
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.eco.core.display.DisplayModule
-import com.willfp.eco.core.dragdrop.DragAndDropHandlers
-import com.willfp.eco.core.integrations.placeholder.PlaceholderManager
-import com.willfp.eco.core.items.Items
-import com.willfp.eco.core.placeholder.context.PlaceholderContext
-import com.willfp.eco.core.placeholder.templates.DynamicPlaceholder
-import com.willfp.ecoscrolls.commands.CommandEcoScrolls
-import com.willfp.ecoscrolls.commands.CommandInscribe
-import com.willfp.ecoscrolls.config.TargetsYml
-import com.willfp.ecoscrolls.config.TypesYml
-import com.willfp.ecoscrolls.display.ScrollDisplay
-import com.willfp.ecoscrolls.gui.updateInscribeMenu
-import com.willfp.ecoscrolls.libreforge.ConditionHasScroll
-import com.willfp.ecoscrolls.libreforge.ConditionHasScrollLimit
-import com.willfp.ecoscrolls.libreforge.EffectAddScrollLimit
-import com.willfp.ecoscrolls.libreforge.EffectApplyRandomScroll
-import com.willfp.ecoscrolls.libreforge.EffectInscribeItem
-import com.willfp.ecoscrolls.libreforge.EffectUninscribeItem
-import com.willfp.ecoscrolls.libreforge.FilterScroll
-import com.willfp.ecoscrolls.libreforge.TriggerInscribe
-import com.willfp.ecoscrolls.libreforge.TriggerTryInscribe
-import com.willfp.ecoscrolls.scrolls.InscriptionHandler
-import com.willfp.ecoscrolls.scrolls.ScrollLevel
-import com.willfp.ecoscrolls.scrolls.ScrollTag
-import com.willfp.ecoscrolls.scrolls.ScrollTypes
-import com.willfp.ecoscrolls.scrolls.Scrolls
-import com.willfp.ecoscrolls.scrolls.UNLIMITED
-import com.willfp.ecoscrolls.scrolls.usedScrollLimit
-import com.willfp.ecoscrolls.target.ScrollFinder
-import com.willfp.ecoscrolls.target.Targets
-import com.willfp.ecoscrolls.util.AntiPlaceListener
-import com.willfp.ecoscrolls.util.DiscoverRecipeListener
-import com.willfp.ecoscrolls.util.DragAndDropListener
-import com.willfp.ecoscrolls.util.ScrollLimitArgParser
-import com.willfp.libreforge.NamedValue
-import com.willfp.libreforge.conditions.Conditions
-import com.willfp.libreforge.effects.Effects
-import com.willfp.libreforge.filters.Filters
-import com.willfp.libreforge.loader.LibreforgePlugin
-import com.willfp.libreforge.loader.configs.ConfigCategory
-import com.willfp.libreforge.registerHolderPlaceholderProvider
-import com.willfp.libreforge.registerHolderProvider
-import com.willfp.libreforge.triggers.Triggers
-import org.bukkit.event.Listener
-import java.util.regex.Pattern
+import com.willfp.ecoscrolls.api.EcoScrollsApi
+import com.willfp.ecoscrolls.commands.CommandServices
+import com.willfp.ecoscrolls.commands.ecoScrollsCommand
+import com.willfp.ecoscrolls.commands.inscribeCommand
+import com.willfp.ecoscrolls.core.api.EcoScrollsServices
+import com.willfp.ecoscrolls.core.error.LoadReport
+import com.willfp.ecoscrolls.core.event.BukkitEventDispatcher
+import com.willfp.ecoscrolls.core.placeholders.PlaceholderRegistrar
+import com.willfp.ecoscrolls.core.registry.CategoryOptions
+import com.willfp.ecoscrolls.core.registry.ConfigDrivenRegistry
+import com.willfp.ecoscrolls.inscription.integration.InscriptionSettings
+import com.willfp.ecoscrolls.inscription.integration.ScrollDragAndDrop
+import com.willfp.ecoscrolls.inscription.integration.ScrollLimitArgParser
+import com.willfp.ecoscrolls.inscription.integration.ScrollLimitPlaceholders
+import com.willfp.ecoscrolls.inscription.service.InscriptionRules
+import com.willfp.ecoscrolls.inscription.service.InscriptionService
+import com.willfp.ecoscrolls.inscription.service.ScrollInscriptionService
+import com.willfp.ecoscrolls.inscription.service.ScrollLimitService
+import com.willfp.ecoscrolls.inscription.service.ScrollLimitStore
+import com.willfp.ecoscrolls.inscription.ui.InscriptionTable
+import com.willfp.ecoscrolls.libreforge.LibreforgeRegistrations
+import com.willfp.ecoscrolls.scrolls.integration.ScrollFinder
+import com.willfp.ecoscrolls.scrolls.integration.ScrollLoader
+import com.willfp.ecoscrolls.scrolls.integration.ScrollPlaceholders
+import com.willfp.ecoscrolls.scrolls.integration.ScrollSettings
+import com.willfp.ecoscrolls.scrolls.integration.ScrollTag
+import com.willfp.ecoscrolls.scrolls.integration.ScrollTypeLoader
+import com.willfp.ecoscrolls.scrolls.integration.TypesYml
+import com.willfp.ecoscrolls.scrolls.service.InscribedScrollStore
+import com.willfp.ecoscrolls.scrolls.service.Scroll
+import com.willfp.ecoscrolls.scrolls.service.ScrollCatalogueService
+import com.willfp.ecoscrolls.scrolls.service.ScrollItemStore
+import com.willfp.ecoscrolls.scrolls.service.ScrollLevel
+import com.willfp.ecoscrolls.scrolls.service.ScrollService
+import com.willfp.ecoscrolls.scrolls.service.ScrollTypeService
+import com.willfp.ecoscrolls.scrolls.ui.ScrollDisplay
+import com.willfp.ecoscrolls.scrolls.ui.ScrollText
+import com.willfp.ecoscrolls.targets.integration.TargetLoader
+import com.willfp.ecoscrolls.targets.integration.TargetsYml
+import com.willfp.ecoscrolls.targets.service.TargetService
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.core.stdlib.NamedValue
+import wiki.ecohub.game.block.guard.preventPlacing
+import wiki.ecohub.game.item.Items
+import wiki.ecohub.modules.menus.drag.DragAndDropHandlers
+import wiki.ecohub.modules.recipe.crafting.Recipes
+import wiki.ecohub.provider.metrics.EcoMetricsChart
+import wiki.ecohub.rules.holder.registerHolderPlaceholderProvider
+import wiki.ecohub.rules.holder.registerHolderProvider
+import wiki.ecohub.ui.display.DisplayModule
 
-internal lateinit var plugin: EcoScrollsPlugin
-    private set
+/** Composition root: wiring only. */
+class EcoScrollsPlugin : EcoPlugin() {
+    private val report = LoadReport().apply { quiet = true }
 
-class EcoScrollsPlugin : LibreforgePlugin() {
-    val targetsYml: TargetsYml = TargetsYml(this)
-    val typesYml: TypesYml = TypesYml(this)
+    private val targets = TargetService()
+    private val types = ScrollTypeService()
+    private val targetLoader = TargetLoader(this, TargetsYml(this), targets, report)
+    private val typeLoader = ScrollTypeLoader(TypesYml(this), types, report)
 
-    val inscriptionHandler = InscriptionHandler(this)
+    private val scrollRegistry: ConfigDrivenRegistry<Scroll> = ConfigDrivenRegistry(
+        id = "scroll",
+        directory = "scrolls",
+        displayName = "scrolls",
+        loader = ScrollLoader(this, types, targets, ::scrollItemStore),
+        report = report,
+        options = CategoryOptions(onBeforeReload = ::reloadTargetsAndTypesFirst)
+    )
 
-    private val limitPlaceholderPattern = Pattern.compile("limit_(used|total|free)")
+    private val scrolls = ScrollService(scrollRegistry)
+    private val itemStore = ScrollItemStore(scrolls)
+    private val inscribed = InscribedScrollStore(scrolls)
+    private val limitStore = ScrollLimitStore()
 
-    init {
-        plugin = this
-    }
+    private val scrollSettings = ScrollSettings(this)
+    private val inscriptionSettings = InscriptionSettings(this)
+    private val limits = ScrollLimitService(inscribed, targets, limitStore) { inscriptionSettings.globalScrollLimit }
+    private val rules = InscriptionRules(scrolls, inscribed, limits)
+    private val inscription = InscriptionService(rules, inscribed, inscriptionSettings, BukkitEventDispatcher)
+
+    private val text = ScrollText(itemStore, inscribed)
+    private val table = InscriptionTable(this, itemStore, rules, inscription)
+    private val placeholderRegistrar = PlaceholderRegistrar(this)
+
+    override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(scrollRegistry)
 
     override fun handleEnable() {
-        Conditions.register(ConditionHasScroll)
-        Conditions.register(ConditionHasScrollLimit)
-        Effects.register(EffectAddScrollLimit)
-        Effects.register(EffectInscribeItem)
-        Effects.register(EffectUninscribeItem)
-        Effects.register(EffectApplyRandomScroll)
-        Filters.register(FilterScroll)
-        Triggers.register(TriggerInscribe)
-        Triggers.register(TriggerTryInscribe)
+        LibreforgeRegistrations(scrolls, types, inscribed, limits, rules, inscription).register()
 
-        Items.registerTag(ScrollTag)
-        Items.registerArgParser(ScrollLimitArgParser)
+        Items.registerTag(ScrollTag(this, scrolls, itemStore))
+        Items.registerArgParser(ScrollLimitArgParser(limitStore))
 
-        registerHolderProvider(ScrollFinder.toHolderProvider())
+        registerHolderProvider(ScrollFinder(inscribed).toHolderProvider())
+        registerHolderPlaceholderProvider<ScrollLevel> { holder, _ -> listOf(NamedValue("level", holder.level)) }
 
-        DragAndDropHandlers.register(DragAndDropListener)
+        DragAndDropHandlers.register(ScrollDragAndDrop(itemStore, rules, inscription, inscriptionSettings))
 
-        registerHolderPlaceholderProvider<ScrollLevel> { it, _ ->
-            listOf(
-                NamedValue("level", it.level),
-            )
-        }
+        preventPlacing { itemStore.scrollOf(it) != null }
 
-        PlaceholderManager.registerPlaceholder(
-            object : DynamicPlaceholder(plugin, Pattern.compile("scroll_([a-z0-9_]+):([a-zA-Z0-9_]+)")) {
-                override fun getValue(args: String, context: PlaceholderContext): String? {
-                    val matcher = pattern.matcher(args)
-
-                    if (!matcher.matches()) {
-                        return null
-                    }
-
-                    // Get the scroll and identifier from the matched groups
-                    val scroll = matcher.group(1)
-                    val identifier = matcher.group(2)
-
-                    // Return empty instead of null for optional placeholders, like hot potato books
-                    val scrollInstance = Scrolls[scroll] ?: return ""
-
-                    return scrollInstance.getPlaceholder(identifier, context) ?: ""
-                }
-            }
-        )
-
-        PlaceholderManager.registerPlaceholder(
-            object : DynamicPlaceholder(plugin, limitPlaceholderPattern) {
-                override fun getValue(args: String, context: PlaceholderContext): String {
-                    val item = context.itemStack ?: return ""
-                    val limit = inscriptionHandler.getScrollLimit(item)
-
-                    return when {
-                        args == "limit_used" -> item.usedScrollLimit.toString()
-                        limit == UNLIMITED -> ""
-                        args == "limit_total" -> limit.toString()
-                        else -> (limit - item.usedScrollLimit).coerceAtLeast(0).toString()
-                    }
-                }
-            }
+        server.servicesManager.register(
+            EcoScrollsApi::class.java,
+            EcoScrollsServices(
+                scrolls = ScrollCatalogueService(scrolls, types, targets),
+                items = itemStore,
+                inscriptions = ScrollInscriptionService(scrolls, inscribed, rules, inscription),
+                limits = limits,
+                menus = table
+            ),
+            this,
+            ServicePriority.Normal
         )
     }
 
     override fun handleReload() {
-        updateInscribeMenu()
-        ScrollTypes.update()
-        Targets.update()
-        inscriptionHandler.reload()
-        ScrollDisplay.reload()
+        table.rebuild()
+        inscriptionSettings.reload()
+        scrollSettings.reload()
+        placeholderRegistrar.registerAll(listOf(ScrollPlaceholders(scrolls, text), ScrollLimitPlaceholders(limits)))
+
+        if (!report.quiet) {
+            logger.info(report.summary())
+        }
+        report.reset()
+    }
+
+    override fun handleAfterLoad() {
+        report.quiet = false
     }
 
     override fun handleDisable() {
         DragAndDropHandlers.unregisterAll("ecoscrolls")
     }
 
-    override fun loadConfigCategories(): List<ConfigCategory> {
-        return listOf(
-            Scrolls
-        )
-    }
+    override fun loadPluginCommands(): List<EcoCommand> = listOf(
+        ecoScrollsCommand(CommandServices(scrolls, inscribed, rules, inscription, table)),
+        inscribeCommand(table)
+    )
 
-    override fun loadPluginCommands(): List<PluginCommand> {
-        return listOf(
-            CommandEcoScrolls,
-            CommandInscribe
-        )
-    }
-
-    override fun loadListeners(): List<Listener> {
-        return listOf(
-            DiscoverRecipeListener,
-            AntiPlaceListener
-        )
-    }
-
-    override fun loadDisplayModules(): List<DisplayModule> {
-        return listOf(
-            ScrollDisplay
-        )
-    }
+    override fun loadDisplayModules(): List<DisplayModule> = listOf(
+        ScrollDisplay(this, itemStore, inscribed, text, scrollSettings)
+    )
 
     override fun getCustomCharts() = listOf(
-        EcoMetricsChart.SingleLine("total_scrolls") { Scrolls.values().size },
-        EcoMetricsChart.SingleLine("total_scroll_types") { ScrollTypes.values().size },
-        EcoMetricsChart.SingleLine("total_targets") { Targets.values().size },
+        EcoMetricsChart.SingleLine("total_scrolls") { scrolls.all().size },
+        EcoMetricsChart.SingleLine("total_scroll_types") { types.all().size },
+        EcoMetricsChart.SingleLine("total_targets") { targets.all().size },
         EcoMetricsChart.SingleLine("inscription_scroll_limit") { configYml.getInt("inscription.scroll-limit") },
         EcoMetricsChart.SimplePie("discover_recipes") {
             if (configYml.getBool("discover-recipes")) "enabled" else "disabled"
         }
     )
+
+    private fun scrollItemStore(): ScrollItemStore = itemStore
+
+    private fun reloadTargetsAndTypesFirst() {
+        for (scroll in scrolls.all()) {
+            scroll.item.recipe?.let { Recipes.unregister(it) }
+        }
+
+        targetLoader.reload()
+        typeLoader.reload()
+    }
 }
