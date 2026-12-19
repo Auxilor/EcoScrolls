@@ -1,0 +1,38 @@
+# English text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#1e3c72&lEcoScrolls&r &8» &r"
+  no-permission: "&cYou don't have permission to do this!"
+  not-player: "&cThis command must be run by a player"
+  invalid-command: "&cUnknown subcommand!"
+  reloaded: "Reloaded in %time%ms! Loaded %count% scrolls."
+
+  all: "All"
+  needs-player: "&cYou must specify a player!"
+  needs-scroll: "&cYou must specify a scroll!"
+  invalid-player: "&cYou must specify a player!"
+  invalid-scroll: "&cYou must specify a scroll!"
+  invalid-amount: "&cYou must specify a positive amount!"
+  needs-item: "&cThe player must be holding an item!"
+  give-success: "Gave %scroll%&r to %player%&r!"
+  open-success: "Opened the inscription table for %player%&r!"
+  inscribed-item: "Inscribed %scroll%&r on %player%&r's item!"
+
+  denied-type-limit: "&cInscription denied! The type limit has been reached."
+  denied-max-level: "&cInscription denied! The maximum level has been reached."
+  denied-global-limit: "&cInscription denied! The global limit has been reached."
+  denied-cannot-afford: "&cInscription denied! You can't afford to inscribe this scroll."
+  denied-conditions: "&cInscription denied! The requirements to inscribe this scroll are not met."
+  denied-other: "&cInscription denied! This scroll cannot be inscribed on this item."
