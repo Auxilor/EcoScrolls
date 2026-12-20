@@ -19,7 +19,7 @@ The first of these that applies sets the base limit of an item:
 2. **Targets and config:** the lowest `scroll-limit` of the item's targets in `targets.yml`, capped by `inscription.scroll-limit` in `config.yml`.
 
 ```yaml
-# targets.yml.
+# targets.yml
 targets:
   - id: pickaxe
     display-name: "Pickaxes"
