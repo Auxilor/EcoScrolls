@@ -26,7 +26,7 @@ class TargetService {
     fun find(id: String?): Target? = targets[id]
 
     /** The configured targets [item] matches, never `all`. */
-    fun targetsOf(item: ItemStack): List<Target> = cache.get(HashedItem.of(item)) {
+    fun targetsOf(item: ItemStack): List<Target> = cache.get(HashedItem.from(item)) {
         targets.values.filter { target -> target !is AllTarget && target.matches(item) }
     }
 }

@@ -50,7 +50,7 @@ import wiki.ecohub.game.item.Items
 import wiki.ecohub.modules.menus.drag.DragAndDropHandlers
 import wiki.ecohub.modules.recipe.crafting.Recipes
 import wiki.ecohub.provider.metrics.EcoMetricsChart
-import wiki.ecohub.rules.holder.registerHolderPlaceholderProvider
+import wiki.ecohub.rules.holder.registerHolderPlaceholders
 import wiki.ecohub.rules.holder.registerHolderProvider
 import wiki.ecohub.ui.display.DisplayModule
 
@@ -96,7 +96,7 @@ class EcoScrollsPlugin : EcoPlugin() {
         Items.registerArgParser(ScrollLimitArgParser(limitStore))
 
         registerHolderProvider(ScrollFinder(inscribed).toHolderProvider())
-        registerHolderPlaceholderProvider<ScrollLevel> { holder, _ -> listOf(NamedValue("level", holder.level)) }
+        registerHolderPlaceholders<ScrollLevel> { holder, _ -> listOf(NamedValue("level", holder.level)) }
 
         DragAndDropHandlers.register(ScrollDragAndDrop(itemStore, rules, inscription, inscriptionSettings))
 

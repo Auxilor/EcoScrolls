@@ -103,7 +103,9 @@ internal class IndicatorSlot(
     private val denied: ItemStack
 ) : CustomSlot() {
     init {
-        init(slot { player, menu -> if (menu.status[player] == InscriptionStatus.ALLOW) allowed else denied })
+        init(
+            slot(provider = { player, menu -> if (menu.status[player] == InscriptionStatus.ALLOW) allowed else denied })
+        )
     }
 }
 
