@@ -34,6 +34,10 @@ permissions:
       ecoscrolls.command.inscribedirect: true
       ecoscrolls.command.open: true
 
+  ecoscrolls.command.ecoscrolls:
+    description: Allows the use of /ecoscrolls
+    default: true
+
   ecoscrolls.command.reload:
     description: Allows reloading the config
     default: op
