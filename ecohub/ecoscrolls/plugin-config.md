@@ -12,7 +12,6 @@ discover-recipes: true # Whether all scroll crafting recipes are unlocked by def
 
 # Options for the Inscription Table GUI.
 gui:
-  rows: 6 # Number of rows in the GUI.
   title: "Inscription Table" # GUI window title.
 
   mask:
@@ -103,8 +102,8 @@ inscription:
   # You can also use %scroll%, %scroll_id%, and %level%.
   apply-effects: [ ]
 
-  # Effects run when inscribing is attempted without meeting the conditions.
-  # Same placeholders as apply-effects.
+  # Effects to run when trying to inscribe an item without meeting the conditions
+  # Same placeholders as apply-effects
   deny-effects: [ ]
 
   scroll-limit: -1 # Max scroll limit per item; -1 for unlimited. See Scroll Limits.
@@ -125,10 +124,11 @@ sounds:
     pitch: 1
     category: PLAYERS
 
-# Order scroll lore appears on items, grouped by type.
-# List type IDs in display order; use "other" for untyped or unlisted scrolls.
-# If "other" is omitted, those scrolls appear at the end.
-# Leave empty to use the default (inscription) order.
+# Controls the order scroll lore appears on items, grouped by type.
+# List type IDs in the desired display order.
+# Use "other" as a placeholder for scrolls with no type or a type not listed here.
+# If "other" is omitted, untyped/unlisted scrolls appear at the end.
+# Leave empty to use default (inscription) order.
 lore-order:
   - combat
   - utility
