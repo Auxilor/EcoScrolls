@@ -91,14 +91,14 @@ gui:
   open-effects: [ ] # Effects run when the GUI is opened.
   close-effects: [ ] # Effects run when the GUI is closed.
 
-  # Custom GUI slots. See https://hub.auxilor.io/wiki/eco/pages
+  # Custom GUI slots. See https://ecohub.wiki/wiki/eco/pages
   custom-slots: [ ]
 
 # Options for inscribing items.
 inscription:
   # Effects run when an item is inscribed.
   # The text placeholder is the scroll name; see
-  # https://hub.auxilor.io/wiki/libreforge/configuring-an-effect#placeholders
+  # https://ecohub.wiki/wiki/eco/configuring-an-effect#placeholders
   # You can also use %scroll%, %scroll_id%, and %level%.
   apply-effects: [ ]
 
@@ -142,4 +142,4 @@ lore-order:
 - **Scroll Types:** how `lore-order` and type limits work in [Scroll Types](scroll-types).
 - **Scroll Limits:** how `scroll-limit` is counted and changed per item in [Scroll Limits](scroll-limits).
 - **Make a scroll:** build a scroll to inscribe through this GUI in [How to Make a Scroll](how-to-make-a-scroll).
-- **Effects:** the shared effect system used by `apply-effects` at [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect).
+- **Effects:** the shared effect system used by `apply-effects` at [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect).
