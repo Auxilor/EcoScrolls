@@ -1,0 +1,65 @@
+# Simplified Chinese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#1e3c72&lEcoScrolls&r &8» &r"
+  no-permission: "&c你没有权限执行此操作！"
+  not-player: "&c此命令只能由玩家执行"
+  invalid-command: "&c未知的子命令！"
+  reloaded: "重载完成，耗时 %time%ms！已加载 %count% 个卷轴。"
+
+  all: "全部"
+  needs-player: "&c你必须指定一名玩家！"
+  needs-scroll: "&c你必须指定一个卷轴！"
+  invalid-player: "&c你必须指定一名玩家！"
+  invalid-scroll: "&c你必须指定一个卷轴！"
+  invalid-amount: "&c你必须指定一个正数！"
+  needs-item: "&c该玩家必须手持一个物品！"
+  give-success: "已将 %scroll%&r 给予 %player%&r！"
+  open-success: "已为 %player%&r 打开铭刻台！"
+  inscribed-item: "已将 %scroll%&r 铭刻到 %player%&r 的物品上！"
+
+  denied-type-limit: "&c铭刻被拒绝！已达到该类型的上限。"
+  denied-max-level: "&c铭刻被拒绝！已达到最高等级。"
+  denied-global-limit: "&c铭刻被拒绝！已达到全局上限。"
+  denied-cannot-afford: "&c铭刻被拒绝！你负担不起铭刻此卷轴的费用。"
+  denied-conditions: "&c铭刻被拒绝！未满足铭刻此卷轴的条件。"
+  denied-other: "&c铭刻被拒绝！此卷轴无法铭刻到该物品上。"
+
+configs:
+  config:
+    gui:
+      title: "铭刻台"
+      close:
+        name: "&c关闭"
+      allow:
+        name: "&a铭刻物品"
+        lore:
+          - "&7将 %scroll% &7铭刻到"
+          - "&7左侧的物品上，赋予它"
+          - "&7新的能力或效果。"
+          - ""
+          - "&7价格："
+          - "%price%"
+          - ""
+          - "&e点击铭刻！"
+      deny:
+        name: "&c无法铭刻"
+        lore:
+          - "&7你无法用它铭刻此物品！"
+      empty:
+        name: "&a铭刻物品"
+        lore:
+          - "&7在左侧放入物品，"
+          - "&7在右侧放入卷轴即可铭刻。"

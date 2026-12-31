@@ -1,0 +1,65 @@
+# Russian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#1e3c72&lEcoScrolls&r &8» &r"
+  no-permission: "&cУ тебя нет прав на это!"
+  not-player: "&cЭту команду может выполнить только игрок"
+  invalid-command: "&cНеизвестная подкоманда!"
+  reloaded: "Перезагружено за %time%мс! Загружено свитков: %count%."
+
+  all: "Все"
+  needs-player: "&cУкажи игрока!"
+  needs-scroll: "&cУкажи свиток!"
+  invalid-player: "&cУкажи игрока!"
+  invalid-scroll: "&cУкажи свиток!"
+  invalid-amount: "&cУкажи положительное количество!"
+  needs-item: "&cИгрок должен держать предмет!"
+  give-success: "%scroll%&r выдан игроку %player%&r!"
+  open-success: "Стол начертания открыт для %player%&r!"
+  inscribed-item: "%scroll%&r начертан на предмет игрока %player%&r!"
+
+  denied-type-limit: "&cНачертание отклонено! Достигнут лимит типа."
+  denied-max-level: "&cНачертание отклонено! Достигнут максимальный уровень."
+  denied-global-limit: "&cНачертание отклонено! Достигнут общий лимит."
+  denied-cannot-afford: "&cНачертание отклонено! Тебе не по карману начертать этот свиток."
+  denied-conditions: "&cНачертание отклонено! Требования для начертания этого свитка не выполнены."
+  denied-other: "&cНачертание отклонено! Этот свиток нельзя начертать на этот предмет."
+
+configs:
+  config:
+    gui:
+      title: "Стол начертания"
+      close:
+        name: "&cЗакрыть"
+      allow:
+        name: "&aНачертать на предмет"
+        lore:
+          - "&7Начертай %scroll% &7на"
+          - "&7предмет слева, чтобы дать ему"
+          - "&7новую способность или эффект."
+          - ""
+          - "&7Цена:"
+          - "%price%"
+          - ""
+          - "&eНажми, чтобы начертать!"
+      deny:
+        name: "&cНевозможно начертать"
+        lore:
+          - "&7Этим нельзя начертать на этот предмет!"
+      empty:
+        name: "&aНачертать на предмет"
+        lore:
+          - "&7Положи предмет слева, а"
+          - "&7свиток справа, чтобы начертать."

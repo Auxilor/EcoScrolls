@@ -1,0 +1,65 @@
+# German text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#1e3c72&lEcoScrolls&r &8» &r"
+  no-permission: "&cDazu hast du keine Berechtigung!"
+  not-player: "&cDieser Befehl kann nur von einem Spieler ausgeführt werden"
+  invalid-command: "&cUnbekannter Unterbefehl!"
+  reloaded: "In %time%ms neu geladen! %count% Schriftrollen geladen."
+
+  all: "Alle"
+  needs-player: "&cDu musst einen Spieler angeben!"
+  needs-scroll: "&cDu musst eine Schriftrolle angeben!"
+  invalid-player: "&cDu musst einen Spieler angeben!"
+  invalid-scroll: "&cDu musst eine Schriftrolle angeben!"
+  invalid-amount: "&cDu musst eine positive Anzahl angeben!"
+  needs-item: "&cDer Spieler muss einen Gegenstand halten!"
+  give-success: "%scroll%&r an %player%&r gegeben!"
+  open-success: "Beschriftungstisch für %player%&r geöffnet!"
+  inscribed-item: "%scroll%&r auf den Gegenstand von %player%&r eingeschrieben!"
+
+  denied-type-limit: "&cEinschreiben abgelehnt! Das Limit für diesen Typ ist erreicht."
+  denied-max-level: "&cEinschreiben abgelehnt! Die maximale Stufe ist erreicht."
+  denied-global-limit: "&cEinschreiben abgelehnt! Das globale Limit ist erreicht."
+  denied-cannot-afford: "&cEinschreiben abgelehnt! Du kannst dir diese Schriftrolle nicht leisten."
+  denied-conditions: "&cEinschreiben abgelehnt! Die Voraussetzungen für diese Schriftrolle sind nicht erfüllt."
+  denied-other: "&cEinschreiben abgelehnt! Diese Schriftrolle kann nicht auf diesen Gegenstand eingeschrieben werden."
+
+configs:
+  config:
+    gui:
+      title: "Beschriftungstisch"
+      close:
+        name: "&cSchließen"
+      allow:
+        name: "&aGegenstand beschriften"
+        lore:
+          - "&7Schreibe %scroll% &7auf"
+          - "&7den Gegenstand links und verleihe"
+          - "&7ihm eine neue Fähigkeit oder Wirkung."
+          - ""
+          - "&7Preis:"
+          - "%price%"
+          - ""
+          - "&eKlicke zum Beschriften!"
+      deny:
+        name: "&cBeschriften nicht möglich"
+        lore:
+          - "&7Damit kannst du diesen Gegenstand nicht beschriften!"
+      empty:
+        name: "&aGegenstand beschriften"
+        lore:
+          - "&7Lege links einen Gegenstand und"
+          - "&7rechts eine Schriftrolle ab, um ihn zu beschriften."

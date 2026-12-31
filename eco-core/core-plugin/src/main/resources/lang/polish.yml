@@ -1,0 +1,65 @@
+# Polish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#1e3c72&lEcoScrolls&r &8» &r"
+  no-permission: "&cNie masz uprawnień, aby to zrobić!"
+  not-player: "&cTej komendy może użyć tylko gracz"
+  invalid-command: "&cNieznana podkomenda!"
+  reloaded: "Przeładowano w %time%ms! Załadowano zwoje: %count%."
+
+  all: "Wszystkie"
+  needs-player: "&cMusisz podać gracza!"
+  needs-scroll: "&cMusisz podać zwój!"
+  invalid-player: "&cMusisz podać gracza!"
+  invalid-scroll: "&cMusisz podać zwój!"
+  invalid-amount: "&cMusisz podać dodatnią ilość!"
+  needs-item: "&cGracz musi trzymać przedmiot!"
+  give-success: "Dano %scroll%&r graczowi %player%&r!"
+  open-success: "Otwarto stół inskrypcji dla %player%&r!"
+  inscribed-item: "Wpisano %scroll%&r na przedmiot gracza %player%&r!"
+
+  denied-type-limit: "&cInskrypcja odrzucona! Osiągnięto limit typu."
+  denied-max-level: "&cInskrypcja odrzucona! Osiągnięto maksymalny poziom."
+  denied-global-limit: "&cInskrypcja odrzucona! Osiągnięto globalny limit."
+  denied-cannot-afford: "&cInskrypcja odrzucona! Nie stać cię na wpisanie tego zwoju."
+  denied-conditions: "&cInskrypcja odrzucona! Nie spełniasz wymagań, aby wpisać ten zwój."
+  denied-other: "&cInskrypcja odrzucona! Tego zwoju nie można wpisać na ten przedmiot."
+
+configs:
+  config:
+    gui:
+      title: "Stół inskrypcji"
+      close:
+        name: "&cZamknij"
+      allow:
+        name: "&aWpisz na przedmiot"
+        lore:
+          - "&7Wpisz %scroll% &7na"
+          - "&7przedmiot po lewej, dając mu"
+          - "&7nową zdolność lub efekt."
+          - ""
+          - "&7Cena:"
+          - "%price%"
+          - ""
+          - "&eKliknij, aby wpisać!"
+      deny:
+        name: "&cNie można wpisać"
+        lore:
+          - "&7Nie możesz tym wpisać na ten przedmiot!"
+      empty:
+        name: "&aWpisz na przedmiot"
+        lore:
+          - "&7Połóż przedmiot po lewej i"
+          - "&7zwój po prawej, aby go wpisać."

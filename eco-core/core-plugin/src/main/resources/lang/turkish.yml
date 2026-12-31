@@ -1,0 +1,65 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#1e3c72&lEcoScrolls&r &8» &r"
+  no-permission: "&cBunu yapmaya iznin yok!"
+  not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir"
+  invalid-command: "&cBilinmeyen alt komut!"
+  reloaded: "%time%ms içinde yeniden yüklendi! %count% parşömen yüklendi."
+
+  all: "Tümü"
+  needs-player: "&cBir oyuncu belirtmelisin!"
+  needs-scroll: "&cBir parşömen belirtmelisin!"
+  invalid-player: "&cBir oyuncu belirtmelisin!"
+  invalid-scroll: "&cBir parşömen belirtmelisin!"
+  invalid-amount: "&cPozitif bir miktar belirtmelisin!"
+  needs-item: "&cOyuncunun elinde bir eşya olmalı!"
+  give-success: "%scroll%&r, %player%&r adlı oyuncuya verildi!"
+  open-success: "%player%&r için yazıt masası açıldı!"
+  inscribed-item: "%scroll%&r, %player%&r adlı oyuncunun eşyasına işlendi!"
+
+  denied-type-limit: "&cİşleme reddedildi! Tür sınırına ulaşıldı."
+  denied-max-level: "&cİşleme reddedildi! En yüksek seviyeye ulaşıldı."
+  denied-global-limit: "&cİşleme reddedildi! Genel sınıra ulaşıldı."
+  denied-cannot-afford: "&cİşleme reddedildi! Bu parşömeni işlemeye paran yetmiyor."
+  denied-conditions: "&cİşleme reddedildi! Bu parşömeni işlemek için gereken koşullar karşılanmadı."
+  denied-other: "&cİşleme reddedildi! Bu parşömen bu eşyaya işlenemez."
+
+configs:
+  config:
+    gui:
+      title: "Yazıt Masası"
+      close:
+        name: "&cKapat"
+      allow:
+        name: "&aEşyaya İşle"
+        lore:
+          - "&7%scroll% &7parşömenini soldaki"
+          - "&7eşyaya işle ve ona yeni bir"
+          - "&7yetenek ya da etki kazandır."
+          - ""
+          - "&7Fiyat:"
+          - "%price%"
+          - ""
+          - "&eİşlemek için tıkla!"
+      deny:
+        name: "&cİşlenemez"
+        lore:
+          - "&7Bu eşyaya bununla işleme yapamazsın!"
+      empty:
+        name: "&aEşyaya İşle"
+        lore:
+          - "&7İşlemek için sola bir eşya,"
+          - "&7sağa bir parşömen yerleştir."
