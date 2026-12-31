@@ -1,5 +1,10 @@
 package wiki.ecohub.ecoscrolls
 
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.core.stdlib.NamedValue
 import wiki.ecohub.ecoscrolls.api.EcoScrollsApi
 import wiki.ecohub.ecoscrolls.commands.CommandServices
 import wiki.ecohub.ecoscrolls.commands.ecoScrollsCommand
@@ -10,6 +15,7 @@ import wiki.ecohub.ecoscrolls.core.event.BukkitEventDispatcher
 import wiki.ecohub.ecoscrolls.core.placeholders.PlaceholderRegistrar
 import wiki.ecohub.ecoscrolls.core.registry.CategoryOptions
 import wiki.ecohub.ecoscrolls.core.registry.ConfigDrivenRegistry
+import wiki.ecohub.ecoscrolls.effectssystem.EffectsSystemRegistrations
 import wiki.ecohub.ecoscrolls.inscription.integration.InscriptionSettings
 import wiki.ecohub.ecoscrolls.inscription.integration.ScrollDragAndDrop
 import wiki.ecohub.ecoscrolls.inscription.integration.ScrollLimitArgParser
@@ -20,7 +26,6 @@ import wiki.ecohub.ecoscrolls.inscription.service.ScrollInscriptionService
 import wiki.ecohub.ecoscrolls.inscription.service.ScrollLimitService
 import wiki.ecohub.ecoscrolls.inscription.service.ScrollLimitStore
 import wiki.ecohub.ecoscrolls.inscription.ui.InscriptionTable
-import wiki.ecohub.ecoscrolls.libreforge.LibreforgeRegistrations
 import wiki.ecohub.ecoscrolls.scrolls.integration.ScrollFinder
 import wiki.ecohub.ecoscrolls.scrolls.integration.ScrollLoader
 import wiki.ecohub.ecoscrolls.scrolls.integration.ScrollPlaceholders
@@ -40,11 +45,6 @@ import wiki.ecohub.ecoscrolls.scrolls.ui.ScrollText
 import wiki.ecohub.ecoscrolls.targets.integration.TargetLoader
 import wiki.ecohub.ecoscrolls.targets.integration.TargetsYml
 import wiki.ecohub.ecoscrolls.targets.service.TargetService
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.core.stdlib.NamedValue
 import wiki.ecohub.game.block.guard.preventPlacing
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.modules.menus.drag.DragAndDropHandlers
@@ -90,7 +90,7 @@ class EcoScrollsPlugin : EcoPlugin() {
     override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(scrollRegistry)
 
     override fun handleEnable() {
-        LibreforgeRegistrations(scrolls, types, inscribed, limits, rules, inscription).register()
+        EffectsSystemRegistrations(scrolls, types, inscribed, limits, rules, inscription).register()
 
         Items.registerTag(ScrollTag(this, scrolls, itemStore))
         Items.registerArgParser(ScrollLimitArgParser(limitStore))

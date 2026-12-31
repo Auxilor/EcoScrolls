@@ -1,9 +1,9 @@
-package wiki.ecohub.ecoscrolls.libreforge.filters
+package wiki.ecohub.ecoscrolls.effectssystem.filters
 
-import wiki.ecohub.ecoscrolls.api.event.ScrollEvent
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoscrolls.api.event.ScrollEvent
 import wiki.ecohub.rules.filter.Filter
 import wiki.ecohub.rules.trigger.TriggerData
 

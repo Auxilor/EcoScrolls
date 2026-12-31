@@ -1,11 +1,11 @@
-package wiki.ecohub.ecoscrolls.libreforge.effects
+package wiki.ecohub.ecoscrolls.effectssystem.effects
 
-import wiki.ecohub.ecoscrolls.inscription.service.InscriptionService
-import wiki.ecohub.ecoscrolls.scrolls.service.ScrollService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoscrolls.inscription.service.InscriptionService
+import wiki.ecohub.ecoscrolls.scrolls.service.ScrollService
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 
