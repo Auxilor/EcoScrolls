@@ -22,6 +22,7 @@ import wiki.ecohub.core.price.ConfiguredPrice
 import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.fast
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.modules.recipe.crafting.Recipes
 import wiki.ecohub.modules.recipe.crafting.CraftingRecipe
 import wiki.ecohub.rules.condition.Conditions
@@ -41,6 +42,7 @@ class ScrollLoader(
         val rules = rules(config, context)
         val stack = itemStack(id, config, looks, rules.maxUses)
 
+        @LookupKey("ecoscrolls:scroll_<id>")
         CustomItem(plugin.createNamespacedKey("scroll_$id"), { itemStore().scrollOf(it)?.id == id }, stack).register()
 
         return Scroll(

@@ -5,8 +5,10 @@ import wiki.ecohub.ecoscrolls.scrolls.service.ScrollService
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.item.lookup.CustomItemTag
+import wiki.ecohub.game.lookup.LookupKey
 
 /** The `ecoscrolls:scroll` item tag: any scroll item. */
+@LookupKey("#ecoscrolls:scroll")
 class ScrollTag(
     plugin: EcoPlugin,
     private val scrolls: ScrollService,
