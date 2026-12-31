@@ -1,10 +1,10 @@
-package wiki.ecohub.ecoscrolls.libreforge.conditions
+package wiki.ecohub.ecoscrolls.effectssystem.conditions
 
-import wiki.ecohub.ecoscrolls.scrolls.service.ScrollLevel
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoscrolls.scrolls.service.ScrollLevel
 import wiki.ecohub.rules.condition.Condition
 import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder

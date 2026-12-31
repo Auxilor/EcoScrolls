@@ -1,11 +1,11 @@
-package wiki.ecohub.ecoscrolls.libreforge.effects
+package wiki.ecohub.ecoscrolls.effectssystem.effects
 
-import wiki.ecohub.ecoscrolls.inscription.service.ScrollLimitService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.config.section.getDoubleFromExpression
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoscrolls.inscription.service.ScrollLimitService
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 
